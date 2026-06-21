@@ -18,7 +18,11 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
 
 app = Flask(__name__)
-CORS(app, origins=["http://localhost:5173"])
+CORS(app, origins=[
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://forge-frontend-psi.vercel.app"
+])
 @app.route('/api/train', methods=['POST'])
 def train_model():
     # 1. Check if file is uploaded
